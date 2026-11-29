@@ -4,7 +4,7 @@
 #   ./build.sh --install  -> also copies Thock.app into ~/Applications
 set -e
 cd "$(dirname "$0")"
-VERSION=1.0.0
+VERSION=1.0.1
 APP=build/Thock.app
 rm -rf build
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
