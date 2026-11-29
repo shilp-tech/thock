@@ -2,6 +2,8 @@
 
 Mechanical keyboard sounds for the keyboard you already have.
 
+**Website:** https://thock-mac.vercel.app
+
 Thock is a tiny, free macOS menu bar app that plays a mechanical switch sound every time you press a key or click the mouse. Every sound is synthesized on your Mac, with no recordings and no network access.
 
 ## Install
