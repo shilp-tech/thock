@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='6' width='52' height='52' rx='13' fill='%23f5f5f7'/><rect x='19' y='19' width='26' height='26' rx='6' fill='%23000'/></svg>">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 <style>
   .hero { text-align: center; padding: 96px 0 24px; }
   .install { margin: 44px auto 0; max-width: 560px; }
@@ -18,15 +19,29 @@
   /* ---------- MacBook stage: top-down view, drawn at 1200px and scaled to fit ---------- */
   .stage-wrap { position: relative; max-width: 1240px; margin: 0 auto; overflow-x: clip; }
   .stage { position: absolute; top: 0; left: 0; width: 1200px; transform-origin: 0 0; }
-  .stage::before { content: ""; position: absolute; left: 50%; top: 52%; width: 1300px; height: 1100px; transform: translate(-50%, -50%);
-                   background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent 72%); pointer-events: none; }
+  .stage::before { content: ""; position: absolute; left: 50%; top: 30%; width: 1500px; height: 1000px; transform: translate(-50%, -50%);
+                   background: radial-gradient(closest-side, rgba(110,90,255,.16), rgba(40,140,200,.07) 45%, transparent 75%);
+                   pointer-events: none; opacity: 0; transition: opacity 1.6s ease .9s; }
+  .stage.on::before { opacity: 1; }
 
   /* Lid, tilted back so it narrows toward the top */
-  .lidbox { position: relative; height: 640px; perspective: 4200px; perspective-origin: 50% 100%; }
+  .lidbox { position: relative; z-index: 3; height: 640px; perspective: 4200px; perspective-origin: 50% 100%; }
   .lid { position: absolute; left: 40px; bottom: 0; width: 1120px; height: 640px; padding: 10px 10px 6px;
-         transform-origin: 50% 100%; transform: rotateX(-40deg);
-         border-radius: 36px 36px 6px 6px; background: linear-gradient(180deg, #e1e2e6, #c8cacf);
-         box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55), 0 0 0 1px #9c9ea3; }
+         transform-origin: 50% 100%; transform: rotateX(-40deg); transform-style: preserve-3d;
+         transition: transform 1.9s cubic-bezier(.22,.8,.16,1);
+         border-radius: 36px 36px 6px 6px;
+         background: linear-gradient(180deg, #eceef1 0, #d4d6da 2%, #c9cbd0 60%, #b9bbc0 100%);
+         box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7), inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 1px #8e9095; }
+  .lid.closed { transform: rotateX(-179.5deg) scaleY(1.28); }
+  .lid.measuring { transform: rotateX(-40deg) !important; transition: none !important; }
+  .bezel, .lid-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .lid-back { position: absolute; inset: 0; transform: rotateX(180deg) translateZ(1px); border-radius: 6px 6px 36px 36px;
+              display: grid; place-items: center;
+              background: radial-gradient(120% 80% at 50% 10%, #f1f2f4, #d5d7db 55%, #bfc1c6);
+              box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75), 0 0 0 1px #8e9095; }
+  .lid-back i { width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(145deg, #fafafa, #c9cbcf);
+                box-shadow: inset 0 1px 1px #fff, 0 1px 2px rgba(0,0,0,.18); position: relative; transform: scaleY(.78); }
+  .lid-back i::after { content: ""; position: absolute; inset: 18px; border-radius: 6px; background: linear-gradient(145deg, #b5b7bc, #9a9ca1); }
   .bezel { position: relative; height: 100%; padding: 16px 16px 30px; border-radius: 27px 27px 4px 4px; background: #060607; }
   .screen { position: relative; height: 100%; border-radius: 10px 10px 2px 2px; overflow: hidden; color: #fff;
             background:
@@ -34,8 +49,11 @@
               radial-gradient(60% 80% at 95% -5%, rgba(122,72,196,.85), transparent 60%),
               radial-gradient(50% 60% at 60% 70%, rgba(40,60,160,.6), transparent 70%),
               linear-gradient(160deg, #0b1026, #121a3c 50%, #07222e); }
-  .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-                   background: linear-gradient(115deg, rgba(255,255,255,.07), transparent 35%); }
+  .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 8;
+                   background: linear-gradient(115deg, rgba(255,255,255,.08), transparent 32%), linear-gradient(180deg, transparent 70%, rgba(255,255,255,.03)); }
+  .screen::before { content: ""; position: absolute; inset: 0; z-index: 9; background: #000; pointer-events: none;
+                    transition: opacity 1.1s ease 1.05s; }
+  .stage.on .screen::before { opacity: 0; }
   .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 190px; height: 28px;
            background: #060607; border-radius: 0 0 14px 14px; z-index: 5; }
   .notch::after { content: ""; position: absolute; left: 50%; top: 10px; width: 8px; height: 8px; margin-left: -4px;
@@ -81,25 +99,30 @@
   .ms input::-moz-range-thumb { width: 17px; height: 17px; border: 0; border-radius: 50%; background: #fff; cursor: pointer; }
 
   .hinge { position: relative; z-index: 1; width: 860px; height: 16px; margin: 0 auto -16px; border-radius: 0 0 4px 4px;
-           background: linear-gradient(180deg, #050506, #1b1b1e 70%, #3c3d41); }
+           background: linear-gradient(180deg, #050506, #18181b 65%, #46474c); box-shadow: 0 1px 0 rgba(255,255,255,.6); }
 
   /* Base, seen straight from above */
   .deck { position: relative; width: 1120px; margin: 0 auto; padding: 40px 0 40px; border-radius: 22px 22px 46px 46px;
-          background: linear-gradient(180deg, #cfd1d5 0, #e4e5e9 3%, #e7e8ec 55%, #dddee2 100%);
-          box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 0 0 1px #a7a9ae, 0 12px 0 -1px #a3a5aa, 0 40px 90px rgba(0,0,0,.7); }
+          background:
+            radial-gradient(90% 55% at 50% 0%, rgba(255,255,255,.55), transparent 70%),
+            repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, rgba(0,0,0,.008) 1px 3px),
+            linear-gradient(180deg, #d3d5d9 0, #e6e7eb 3%, #ebecef 50%, #dcdde1 100%);
+          box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -2px 0 rgba(255,255,255,.5), 0 0 0 1px #9fa1a6,
+                      0 10px 0 -1px #a9abb0, 0 11px 0 -1px #7d7f84, 0 30px 80px rgba(120,110,255,.10); }
   .deck::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 190px; height: 9px; transform: translateX(-50%);
                  border-radius: 9px 9px 0 0; background: linear-gradient(180deg, #b6b8bd, #d0d2d6); }
 
   .kb { width: 1044px; margin: 0 auto; padding: 11px; border-radius: 17px; display: flex; flex-direction: column; gap: 8px;
-        background: #cbcdd2; box-shadow: inset 0 1px 3px rgba(0,0,0,.2), inset 0 0 0 1px rgba(0,0,0,.06), 0 1px 0 rgba(255,255,255,.8); }
+        background: linear-gradient(180deg, #c3c5ca, #cdcfd4); box-shadow: inset 0 2px 4px rgba(0,0,0,.22), inset 0 0 0 1px rgba(0,0,0,.07), 0 1px 0 rgba(255,255,255,.9); }
   .row { display: flex; gap: 8px; height: 60px; }
   .row.fn { height: 40px; }
-  .k { flex: 1 1 0; position: relative; border-radius: 9px; color: #ededf0;
-       background: linear-gradient(180deg, #1e1e21, #121214);
-       box-shadow: 0 0 0 1px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08), 0 1.5px 0 rgba(255,255,255,.55);
+  .k { flex: 1 1 0; position: relative; border-radius: 9px; color: #e9e9ee;
+       background: radial-gradient(120% 90% at 50% 0%, #2a2a2e, #161618 60%, #111113);
+       box-shadow: 0 0 0 1px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.09), inset 0 -2px 3px rgba(0,0,0,.35),
+                   0 1.5px 0 rgba(255,255,255,.6), 0 3px 5px rgba(0,0,0,.18);
        cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
        transition: transform .06s, background .06s, box-shadow .06s; }
-  .k .L { position: absolute; line-height: 1; display: flex; align-items: center; }
+  .k .L { position: absolute; line-height: 1; display: flex; align-items: center; transition: color .5s, text-shadow .5s, filter .5s; }
   .k .L svg { display: block; width: 19px; height: 19px; }
   .k .c { inset: 0; justify-content: center; font-size: 23px; font-weight: 400; }
   .k .tc { top: 10px; left: 0; right: 0; justify-content: center; font-size: 15px; color: #c7c7cc; }
@@ -116,8 +139,11 @@
   .k.tid { cursor: default; }
   .k.tid::after { content: ""; position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; border-radius: 50%;
                   background: radial-gradient(circle, #19191b 55%, #26262a); box-shadow: inset 0 0 0 1.5px #38383c; }
-  .k.down { transform: translateY(2px) scale(.972); background: linear-gradient(180deg, #2c2c30, #1f1f22);
-            box-shadow: 0 0 0 1px rgba(0,0,0,.55), inset 0 2px 5px rgba(0,0,0,.55); }
+  .k.down { transform: translateY(2px) scale(.972); background: radial-gradient(120% 90% at 50% 0%, #303035, #1d1d20 70%);
+            box-shadow: 0 0 0 1px rgba(0,0,0,.6), inset 0 2px 5px rgba(0,0,0,.55), 0 0 18px rgba(255,255,255,.10); }
+  /* Keyboard backlight: legends light up while you type, then fade out */
+  .kb.lit .L { color: #fff; text-shadow: 0 0 6px rgba(255,255,255,.55); filter: drop-shadow(0 0 3px rgba(255,255,255,.35)); }
+  .k.down .L { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,.9); transition: none; }
   .arrows { flex: 3 1 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 3px 8px; }
   .arrows .k { border-radius: 6px; }
   .arrows .k .c { font-size: 10px; }
@@ -125,8 +151,8 @@
   .arrows .dn { grid-column: 2; grid-row: 2; } .arrows .right { grid-column: 3; grid-row: 2; }
 
   .trackpad { width: 500px; height: 312px; margin: 30px auto 0; border-radius: 20px;
-              background: linear-gradient(180deg, #dbdce0, #e3e4e8);
-              box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.09), inset 0 2px 6px rgba(0,0,0,.05), 0 1px 0 rgba(255,255,255,.8);
+              background: radial-gradient(120% 80% at 30% 0%, rgba(255,255,255,.55), transparent 60%), linear-gradient(180deg, #d9dade, #e4e5e9);
+              box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.9), inset 0 2px 6px rgba(0,0,0,.04), 0 1px 0 rgba(255,255,255,.9);
               transition: background .08s, box-shadow .08s; }
   .trackpad.down { background: linear-gradient(180deg, #cfd0d4, #d8d9dd); box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.12), inset 0 3px 10px rgba(0,0,0,.1); }
 
@@ -135,10 +161,24 @@
   .chip { flex: none; padding: 7px 15px; border-radius: 980px; background: var(--panel-2); color: var(--fg); font-size: 14px; transition: background .15s, color .15s; }
   .chip:hover { background: #2c2c2e; }
   .chip.on, .chip.on:hover { background: var(--fg); color: #000; }
-  .chip.on { background: var(--fg); color: #000; }
 
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
-  .card { background: var(--panel); border-radius: 22px; padding: 30px 28px 32px; }
+  .card { position: relative; border-radius: 24px; padding: 32px 28px 34px; overflow: hidden;
+          background: linear-gradient(180deg, #1a1a1c, #111112); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
+          transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+  .card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 20px 50px rgba(0,0,0,.5); }
+  .card::before { content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; height: 90%; pointer-events: none;
+                  background: radial-gradient(closest-side, var(--tint, rgba(41,151,255,.18)), transparent); }
+  .card:nth-child(2) { --tint: rgba(160,100,255,.18); } .card:nth-child(3) { --tint: rgba(50,215,140,.15); }
+  .card .ic { width: 40px; height: 40px; margin-bottom: 22px; color: #f5f5f7; }
+  .js .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+  .js .card.rv.done { transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+  .js .card.rv.done:hover { transform: translateY(-4px); }
+  @media (prefers-reduced-motion: reduce) {
+    .js .rv { opacity: 1; transform: none; transition: none; }
+    .lid { transition: none; } .screen::before, .stage::before { transition: none; }
+  }
   .card h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
   .card p { color: var(--muted); font-size: 16px; line-height: 1.5; }
   .center { text-align: center; margin-top: 40px; }
@@ -165,7 +205,7 @@
 
   <div class="stage-wrap" id="wrap">
     <div class="stage" id="stage">
-      <div class="lidbox"><div class="lid"><div class="bezel"><div class="screen">
+      <div class="lidbox"><div class="lid closed" id="lid"><div class="lid-back"><i></i></div><div class="bezel"><div class="screen">
         <div class="notch"></div>
         <div class="menubar">
           <div class="l"><span class="glyph"></span><b>Writer</b><span>File</span><span>Edit</span><span>Format</span><span>View</span></div>
@@ -207,9 +247,9 @@
 <div class="chips" id="chips" aria-label="Switch"></div>
 
   <div class="wrap hero">
-    <h1 class="display">Thock.</h1>
-    <p class="lede">Mechanical keyboard sounds for the keyboard you already have.</p>
-    <div class="install">
+    <h1 class="display rv">Thock.</h1>
+    <p class="lede rv">Mechanical keyboard sounds for the keyboard you already have.</p>
+    <div class="install rv">
       <div class="cmd">
         <code id="cmd">brew install --cask shilp-tech/thock/thock</code>
         <button class="copy" id="copy" type="button">Copy</button>
@@ -221,21 +261,21 @@
 
   <section class="block" style="margin-top:56px">
     <div class="wrap">
-      <h2 class="h2">Small app. Big sound.</h2>
-      <p class="sub">A tiny menu bar app that gives every key and click the sound of a real mechanical switch.</p>
+      <h2 class="h2 rv">Small app. Big sound.</h2>
+      <p class="sub rv">A tiny menu bar app that gives every key and click the sound of a real mechanical switch.</p>
       <div class="grid">
-        <div class="card"><h3>Ten switches</h3><p>Creamy linears, deep thock, crisp clicky and vintage buckling spring. Every key sounds on the way down and on the way back up.</p></div>
-        <div class="card"><h3>Spatial</h3><p>Left keys play on the left, right keys on the right. The space bar and big keys sound heavier, the way they do on a real board.</p></div>
-        <div class="card"><h3>Private</h3><p>Thock hears that a key moved, plays a sound and forgets it. Nothing you type is stored or sent. It never goes online.</p></div>
+        <div class="card rv"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="12" width="30" height="20" rx="5"/><path d="M11 19h2M17 19h2M23 19h2M29 19h0M13 25h14"/><path d="M20 12V7"/></svg><h3>Ten switches</h3><p>Creamy linears, deep thock, crisp clicky and vintage buckling spring. Every key sounds on the way down and on the way back up.</p></div>
+        <div class="card rv"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v8h5l7 6V10l-7 6z"/><path d="M24 15a7 7 0 0 1 0 10M28.5 11a13 13 0 0 1 0 18"/></svg><h3>Spatial</h3><p>Left keys play on the left, right keys on the right. The space bar and big keys sound heavier, the way they do on a real board.</p></div>
+        <div class="card rv"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="18" width="22" height="16" rx="4"/><path d="M14 18v-4a6 6 0 0 1 12 0v4"/><circle cx="20" cy="26" r="2"/></svg><h3>Private</h3><p>Thock hears that a key moved, plays a sound and forgets it. Nothing you type is stored or sent. It never goes online.</p></div>
       </div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
-      <h2 class="h2">New to Homebrew?</h2>
-      <p class="sub">Homebrew is a free, trusted way to install Mac apps from Terminal. It takes about five minutes to set up.</p>
-      <div class="videos">
+      <h2 class="h2 rv">New to Homebrew?</h2>
+      <p class="sub rv">Homebrew is a free, trusted way to install Mac apps from Terminal. It takes about five minutes to set up.</p>
+      <div class="videos rv">
         <a class="video" href="https://www.youtube.com/watch?v=P9jhAqpGnnQ" target="_blank" rel="noopener">
           <div class="thumb" style="background-image:url(https://i.ytimg.com/vi/P9jhAqpGnnQ/hqdefault.jpg)"></div>
           <div class="cap"><b>How to install Homebrew on Mac</b><span>ProgrammingKnowledge · 6 min</span></div>
@@ -245,7 +285,7 @@
           <div class="cap"><b>There's a second App Store for your Mac. How to use Homebrew</b><span>Mostly Mac · 10 min</span></div>
         </a>
       </div>
-      <div class="center"><a class="btn" href="install.html" target="_blank" rel="noopener">Step-by-step install guide</a></div>
+      <div class="center rv"><a class="btn" href="install.html" target="_blank" rel="noopener">Step-by-step install guide</a></div>
     </div>
   </section>
 </main>
@@ -361,7 +401,10 @@
 
   /* ---------- Stats ---------- */
   let total = 0; const recent = [];
+  let litTimer;
+  function backlight() { kb.classList.add('lit'); clearTimeout(litTimer); litTimer = setTimeout(() => kb.classList.remove('lit'), 1600); }
   function count() {
+    backlight();
     total++; const now = Date.now(); recent.push(now);
     while (recent.length && now - recent[0] > 60000) recent.shift();
     const span = Math.max(10000, now - recent[0]);
@@ -475,15 +518,17 @@
   tick(); setInterval(tick, 15000);
 
   /* ---------- Fit the drawing to the screen ---------- */
-  const wrap = $('wrap'), stage = $('stage');
+  const wrap = $('wrap'), stage = $('stage'), lid = $('lid');
   function fit() {
     // Measure the real extent (the tilted lid changes it), then scale so the WHOLE laptop
     // fits the window: both its width and its height (below the nav bar and the hint line).
     stage.style.transform = 'none';
+    lid.classList.add('measuring');
     const o = stage.getBoundingClientRect();
     const rs = ['.lid', '.deck'].map(q => document.querySelector(q).getBoundingClientRect());
     const left = Math.min(...rs.map(r => r.left)) - o.left, right = Math.max(...rs.map(r => r.right)) - o.left;
     const top = Math.min(...rs.map(r => r.top)) - o.top, bottom = Math.max(...rs.map(r => r.bottom)) - o.top + 14;
+    lid.classList.remove('measuring');
     const W = right - left, H = bottom - top;
     const w = wrap.clientWidth;
     const nav = document.querySelector('.nav').offsetHeight, hint = document.querySelector('.hint').offsetHeight;
@@ -497,6 +542,30 @@
   }
   addEventListener('resize', fit); fit();
   if (document.fonts) document.fonts.ready.then(fit);
+
+  /* ---------- Intro: the lid swings open and the screen wakes ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function openLid() { lid.classList.remove('closed'); stage.classList.add('on'); }
+  if (reduce) openLid();
+  else {
+    let opened = false;
+    const io = new IntersectionObserver(es => {
+      if (opened || !es.some(e => e.isIntersecting)) return;
+      opened = true; io.disconnect();
+      requestAnimationFrame(() => setTimeout(openLid, 250));
+    }, { threshold: 0.25 });
+    io.observe(wrap);
+  }
+
+  /* ---------- Scroll reveals ---------- */
+  const rio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const sibs = [...e.target.parentElement.children].filter(n => n.classList.contains('rv'));
+    e.target.style.transitionDelay = Math.max(0, sibs.indexOf(e.target)) * 90 + 'ms';
+    e.target.classList.add('in'); rio.unobserve(e.target);
+    setTimeout(() => { e.target.style.transitionDelay = ''; e.target.classList.add('done'); }, 1400);
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(el => rio.observe(el));
 })();
 </script>
 </body>
