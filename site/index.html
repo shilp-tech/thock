@@ -55,7 +55,7 @@
                 linear-gradient(104deg, #77787d 0%, #8b8d93 14%, #a9abb1 34%, #c6c8cc 56%, #d3d4d7 74%, #c1c2c6 100%);
               box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1.5px 0 rgba(255,255,255,.55),
                           inset 0 -2px 0 rgba(0,0,0,.12), 0 0 0 1px #6f7176; }
-  .lid-back .mark { width: 104px; height: 104px; transform: scaleY(.811); filter: drop-shadow(0 .5px 0 rgba(255,255,255,.35)); }
+  .lid-back .mark { width: 112px; height: 134px; transform: scaleY(.811); filter: drop-shadow(0 .5px 0 rgba(255,255,255,.35)); }
   .bezel { position: relative; height: 100%; padding: 16px 16px 30px; border-radius: 27px 27px 4px 4px; background: #060607; }
   .screen { position: relative; height: 100%; border-radius: 10px 10px 2px 2px; overflow: hidden; color: #fff;
             background:
@@ -222,7 +222,7 @@
   <p class="hint" id="hint"><span class="d">Type on your keyboard. Click anywhere. Pick a switch below or from the Thock menu on the screen.</span><span class="m">Tap the keys. Pick a switch below.</span></p>
   <div class="stage-wrap" id="wrap">
     <div class="stage" id="stage">
-      <div class="lidbox"><div class="lid" id="lid"><div class="lid-back"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3b3f"/><stop offset=".45" stop-color="#0c0c0e"/><stop offset="1" stop-color="#1c1d20"/></linearGradient><linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#lg)" d="M30 4h40a26 26 0 0 1 26 26v40a26 26 0 0 1-26 26H30A26 26 0 0 1 4 70V30A26 26 0 0 1 30 4Zm8 30a4 4 0 0 0-4 4v24a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4V38a4 4 0 0 0-4-4Z"/><path fill-rule="evenodd" fill="url(#ls)" d="M30 4h40a26 26 0 0 1 26 26v10H4V30A26 26 0 0 1 30 4Zm8 30a4 4 0 0 0-4 4v2h32v-2a4 4 0 0 0-4-4Z"/></svg></div><div class="bezel"><div class="screen">
+      <div class="lidbox"><div class="lid" id="lid"><div class="lid-back"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3b3f"/><stop offset=".45" stop-color="#0b0b0d"/><stop offset="1" stop-color="#1c1d20"/></linearGradient></defs><path fill="url(#lg)" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></div><div class="bezel"><div class="screen">
         <div class="notch"></div>
         <div class="menubar">
           <div class="l"><span class="glyph"></span><b>Writer</b><span>File</span><span>Edit</span><span>Format</span><span>View</span></div>
@@ -305,6 +305,7 @@
 <footer class="foot">
   <p>Press ⌃ ⌥ ⌘ K to hush Thock from anywhere. To remove it: <code>brew uninstall --cask thock</code></p>
   <p>Thock is not notarized by Apple. The Homebrew install clears macOS's download flag so it opens normally. Read every line of the source on <a href="https://github.com/shilp-tech/thock" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p>Thock is an independent project and is not affiliated with or endorsed by Apple Inc. Apple, the Apple logo, Mac and MacBook are trademarks of Apple Inc.</p>
 </footer>
 
 <script src="sound.js"></script>
