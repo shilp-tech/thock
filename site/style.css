@@ -1,0 +1,91 @@
+/* Thock — shared styles. Always black, in the spirit of apple.com product pages. */
+:root {
+  --bg: #000;
+  --fg: #f5f5f7;
+  --muted: #86868b;
+  --soft: #a1a1a6;
+  --line: #2a2a2d;
+  --panel: #161617;
+  --panel-2: #1d1d1f;
+  --accent: #2997ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; letter-spacing: -0.022em; overflow-x: hidden;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; background: none; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,.72);
+       backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+       border-bottom: 1px solid rgba(255,255,255,.06); }
+.nav-in { max-width: 1024px; margin: 0 auto; padding: 0 22px; height: 48px;
+          display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+.nav .brand { color: var(--fg); font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.nav .links { display: flex; gap: 24px; }
+.nav .links a { color: #d2d2d7; }
+.nav .links a:hover { color: #fff; text-decoration: none; }
+
+.wrap { max-width: 1024px; margin: 0 auto; padding: 0 22px; }
+
+/* Type */
+.display { font: 700 clamp(64px, 12vw, 128px)/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+           letter-spacing: -0.045em;
+           background: linear-gradient(180deg, #fff 30%, #8e8e93 100%);
+           -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: clamp(21px, 2.8vw, 28px); line-height: 1.18; letter-spacing: -0.012em; color: var(--soft);
+        font-weight: 600; max-width: 640px; margin: 18px auto 0; }
+.h2 { font: 600 clamp(32px, 5vw, 56px)/1.07 -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      letter-spacing: -0.035em; text-align: center; }
+.sub { color: var(--muted); text-align: center; max-width: 620px; margin: 14px auto 0; font-size: 19px; line-height: 1.4; }
+
+/* Command box */
+.cmd { display: flex; align-items: center; gap: 8px; background: var(--panel);
+       border: 1px solid var(--line); border-radius: 14px; padding: 6px 6px 6px 18px; }
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; text-align: left;
+            font-size: 15px; line-height: 1.4; padding: 10px 0; scrollbar-width: none; }
+.cmd code::-webkit-scrollbar { display: none; }
+.cmd code::before { content: "$ "; color: var(--muted); }
+.copy { flex: none; background: var(--fg); color: #000; border-radius: 10px; padding: 9px 16px;
+        font-size: 14px; font-weight: 500; transition: transform .1s; }
+.copy:active { transform: scale(.96); }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff;
+       border-radius: 980px; padding: 11px 22px; font-size: 17px; }
+.btn:hover { text-decoration: none; background: #0077ed; }
+.link-more::after { content: " ›"; }
+
+section.block { padding: 96px 0; border-top: 1px solid rgba(255,255,255,.08); }
+
+/* Video cards */
+.videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 44px; }
+.video { display: block; background: var(--panel); border-radius: 18px; overflow: hidden; color: var(--fg);
+         transition: transform .25s ease; }
+.video:hover { text-decoration: none; transform: scale(1.015); }
+.video .thumb { position: relative; aspect-ratio: 16/9; background: #111 center/cover no-repeat; }
+.video .thumb::after { content: ""; position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%;
+                       background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='white'/%3E%3C/svg%3E") center/30px no-repeat;
+                       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.video .cap { padding: 16px 20px 20px; }
+.video .cap b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.video .cap span { color: var(--muted); font-size: 14px; }
+
+/* Footer */
+.foot { max-width: 1024px; margin: 0 auto; padding: 28px 22px 56px; border-top: 1px solid rgba(255,255,255,.08);
+        color: var(--muted); font-size: 12px; line-height: 1.7; }
+.foot p + p { margin-top: 8px; }
+.foot code { font-size: 12px; color: var(--soft); }
+
+@media (max-width: 734px) {
+  section.block { padding: 64px 0; }
+  .videos { grid-template-columns: 1fr; }
+  .cmd code { font-size: 13px; }
+  .nav .links { gap: 18px; }
+}

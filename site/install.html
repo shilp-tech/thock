@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Thock</title>
+<meta name="description" content="How to install Homebrew and Thock on your Mac, step by step.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='6' width='52' height='52' rx='13' fill='%23f5f5f7'/><rect x='19' y='19' width='26' height='26' rx='6' fill='%23000'/></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero { text-align: center; padding: 88px 0 24px; }
+  .hero .display { font-size: clamp(52px, 9vw, 96px); }
+  .toc { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 36px; }
+  .toc a { padding: 8px 16px; border-radius: 980px; background: var(--panel-2); color: var(--fg); font-size: 14px; }
+  .toc a:hover { text-decoration: none; background: #2c2c2e; }
+
+  .guide { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  .part { padding: 72px 0 8px; }
+  .part > h2 { font: 600 clamp(30px, 4.4vw, 44px)/1.1 -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; letter-spacing: -0.03em; }
+  .part > p.intro { color: var(--muted); font-size: 19px; margin-top: 10px; }
+
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 0 18px; padding: 30px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .step:last-child { border-bottom: 0; }
+  .num { width: 32px; height: 32px; border-radius: 50%; background: var(--fg); color: #000; font-size: 15px; font-weight: 600;
+         display: grid; place-items: center; margin-top: 2px; }
+  .step h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+  .step p { color: var(--soft); margin-top: 6px; font-size: 16.5px; }
+  .step p b { color: var(--fg); font-weight: 600; }
+  .step .cmd { margin-top: 14px; }
+  .step .cmd code { font-size: 13.5px; }
+  .note { margin-top: 12px; font-size: 14.5px; color: var(--muted); background: var(--panel); border-radius: 12px; padding: 12px 14px; }
+  kbd { display: inline-block; min-width: 24px; padding: 1px 7px; border: 1px solid #3a3a3c; border-bottom-width: 2px; border-radius: 6px;
+        font: 13px/1.5 -apple-system, sans-serif; background: var(--panel-2); color: var(--fg); text-align: center; }
+  code.inline { font-size: 14px; background: var(--panel-2); padding: 2px 6px; border-radius: 6px; color: var(--fg); }
+
+  .faq details { border-bottom: 1px solid rgba(255,255,255,.08); padding: 20px 0; }
+  .faq summary { cursor: pointer; font-size: 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { color: var(--soft); margin-top: 10px; font-size: 16px; }
+  .faq .cmd { margin-top: 12px; }
+
+  .end { text-align: center; padding: 96px 0 40px; }
+  @media (max-width: 734px) {
+    .hero { padding: 64px 0 16px; }
+    .step { grid-template-columns: 1fr; }
+    .num { margin-bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="/" target="_blank" rel="noopener">Thock</a>
+  <div class="links">
+    <a href="/" target="_blank" rel="noopener">Home</a>
+    <a href="https://github.com/shilp-tech/thock" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+
+<main>
+  <div class="wrap hero">
+    <h1 class="display">Install Thock.</h1>
+    <p class="lede">About five minutes, even if you have never opened Terminal before.</p>
+    <div class="toc">
+      <a href="#homebrew">1. Get Homebrew</a>
+      <a href="#thock">2. Install Thock</a>
+      <a href="#use">3. Use it</a>
+      <a href="#help">Help</a>
+    </div>
+  </div>
+
+  <div class="guide">
+    <!-- Part 1 -->
+    <section class="part" id="homebrew">
+      <h2>Get Homebrew.</h2>
+      <p class="intro">Homebrew is a free, open source tool that installs Mac apps with one command. Already have it? Skip to <a href="#thock">Install Thock</a>.</p>
+
+      <div class="step"><div class="num">1</div><div>
+        <h3>Open Terminal.</h3>
+        <p>Press <kbd>⌘</kbd> <kbd>Space</kbd>, type <b>Terminal</b>, then press <kbd>Return</kbd>. A window with a text prompt opens.</p>
+      </div></div>
+
+      <div class="step"><div class="num">2</div><div>
+        <h3>Check if you already have it.</h3>
+        <p>Paste this and press <kbd>Return</kbd>. If you see a version number like <b>Homebrew 4.x</b>, jump to <a href="#thock">Install Thock</a>.</p>
+        <div class="cmd"><code>brew --version</code><button class="copy" type="button">Copy</button></div>
+      </div></div>
+
+      <div class="step"><div class="num">3</div><div>
+        <h3>Install Homebrew.</h3>
+        <p>Paste the official command from <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a> and press <kbd>Return</kbd>.</p>
+        <div class="cmd"><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code><button class="copy" type="button">Copy</button></div>
+        <p class="note">It asks for your Mac password. Nothing appears while you type it; that is normal. Press <kbd>Return</kbd> when asked to continue. If it offers to install the Command Line Tools, say yes. The whole thing takes a few minutes.</p>
+      </div></div>
+
+      <div class="step"><div class="num">4</div><div>
+        <h3>Finish setup on Apple silicon Macs.</h3>
+        <p>On M1, M2, M3, M4 and newer Macs, the installer ends with <b>Next steps</b>. Run these three lines so Terminal can find <code class="inline">brew</code>. Intel Macs can skip this.</p>
+        <div class="cmd"><code>echo >> ~/.zprofile</code><button class="copy" type="button">Copy</button></div>
+        <div class="cmd"><code>echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile</code><button class="copy" type="button">Copy</button></div>
+        <div class="cmd"><code>eval "$(/opt/homebrew/bin/brew shellenv)"</code><button class="copy" type="button">Copy</button></div>
+        <p>Then run <code class="inline">brew --version</code> again. A version number means you are done.</p>
+      </div></div>
+
+      <div class="videos">
+        <a class="video" href="https://www.youtube.com/watch?v=P9jhAqpGnnQ" target="_blank" rel="noopener">
+          <div class="thumb" style="background-image:url(https://i.ytimg.com/vi/P9jhAqpGnnQ/hqdefault.jpg)"></div>
+          <div class="cap"><b>Prefer video? Watch Homebrew being installed</b><span>ProgrammingKnowledge · 6 min</span></div>
+        </a>
+        <a class="video" href="https://www.youtube.com/watch?v=oy49gvlC4eE" target="_blank" rel="noopener">
+          <div class="thumb" style="background-image:url(https://i.ytimg.com/vi/oy49gvlC4eE/hqdefault.jpg)"></div>
+          <div class="cap"><b>What Homebrew is and why Mac users love it</b><span>Mostly Mac · 10 min</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Part 2 -->
+    <section class="part" id="thock">
+      <h2>Install Thock.</h2>
+      <p class="intro">One command, then one permission.</p>
+
+      <div class="step"><div class="num">1</div><div>
+        <h3>Run the install command.</h3>
+        <p>In Terminal, paste this and press <kbd>Return</kbd>.</p>
+        <div class="cmd"><code>brew install --cask shilp-tech/thock/thock</code><button class="copy" type="button">Copy</button></div>
+      </div></div>
+
+      <div class="step"><div class="num">2</div><div>
+        <h3>Open Thock.</h3>
+        <p>Open it from your <b>Applications</b> folder, or paste this. Thock has no window; it lives in the menu bar at the top right of your screen as a small keyboard icon.</p>
+        <div class="cmd"><code>open -a Thock</code><button class="copy" type="button">Copy</button></div>
+      </div></div>
+
+      <div class="step"><div class="num">3</div><div>
+        <h3>Allow Input Monitoring.</h3>
+        <p>macOS asks once: <b>“Thock” would like to receive keystrokes from any application.</b> Click <b>Open System Settings</b> and switch <b>Thock</b> on. If macOS offers <b>Quit &amp; Reopen</b>, click it.</p>
+        <p class="note">This permission is what lets any app hear keys while you use other apps. Thock never records what you type and never goes online. You can turn it off any time in System Settings → Privacy &amp; Security → Input Monitoring.</p>
+      </div></div>
+
+      <div class="step"><div class="num">4</div><div>
+        <h3>Type something.</h3>
+        <p>You should hear a switch with every key. Mouse clicks make a sound too.</p>
+      </div></div>
+    </section>
+
+    <!-- Part 3 -->
+    <section class="part" id="use">
+      <h2>Use it.</h2>
+      <p class="intro">Everything is in the keyboard icon in your menu bar.</p>
+
+      <div class="step"><div class="num">1</div><div>
+        <h3>Pick a switch.</h3>
+        <p>Open <b>Switch</b> and choose from ten: Cream, Deep Thock, Marble Clack, Silent Linear, Brown Bump, Thocky Tactile, Blue Clicky, Box Click, Buckling Spring and Old Office. Each one plays a short preview.</p>
+      </div></div>
+
+      <div class="step"><div class="num">2</div><div>
+        <h3>Shape the sound.</h3>
+        <p><b>Volume</b> sets how loud it is. <b>Tone</b> slides from a warm, deep thock to a bright clack. Turn off key release sounds, mouse clicks or spatial sound if you prefer.</p>
+      </div></div>
+
+      <div class="step"><div class="num">3</div><div>
+        <h3>Hush it from anywhere.</h3>
+        <p>Press <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>K</kbd> to mute or unmute without opening the menu.</p>
+      </div></div>
+
+      <div class="step"><div class="num">4</div><div>
+        <h3>Start it with your Mac.</h3>
+        <p>Choose <b>Open at Login</b> in the menu so Thock is always there after a restart.</p>
+      </div></div>
+
+      <div class="step"><div class="num">5</div><div>
+        <h3>Update or remove.</h3>
+        <p>Update to the newest version:</p>
+        <div class="cmd"><code>brew upgrade --cask thock</code><button class="copy" type="button">Copy</button></div>
+        <p>Remove Thock completely:</p>
+        <div class="cmd"><code>brew uninstall --cask --zap thock</code><button class="copy" type="button">Copy</button></div>
+      </div></div>
+    </section>
+
+    <!-- Help -->
+    <section class="part faq" id="help">
+      <h2>Help.</h2>
+      <p class="intro" style="margin-bottom:12px">The usual hiccups, and how to fix them.</p>
+
+      <details><summary>Terminal says “command not found: brew”.</summary>
+        <p>Homebrew is installed but Terminal can't find it yet. Run the three lines in <a href="#homebrew">step 4 of Get Homebrew</a>, or close Terminal and open a new window.</p>
+      </details>
+
+      <details><summary>Mouse clicks make sound, but keys are silent.</summary>
+        <p>macOS hasn't given Thock keyboard access. Open System Settings → Privacy &amp; Security → <b>Input Monitoring</b>, select Thock, click <b>–</b> to remove it, then quit and reopen Thock and allow it again when asked. This is also needed once after each update.</p>
+      </details>
+
+      <details><summary>No sound at all.</summary>
+        <p>Check your Mac's volume and output device, and that <b>Sound On</b> is ticked in the Thock menu. If you pressed <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>K</kbd>, press it again to unmute.</p>
+      </details>
+
+      <details><summary>I can't see the keyboard icon in the menu bar.</summary>
+        <p>On MacBooks with a notch, menu bar icons can hide behind it when there are many. Quit an app you don't need in the menu bar, or hold <kbd>⌘</kbd> and drag other icons to make room. You can also check it is running:</p>
+        <div class="cmd"><code>open -a Thock</code><button class="copy" type="button">Copy</button></div>
+      </details>
+
+      <details><summary>Is it safe? It isn't from the App Store.</summary>
+        <p>Thock is free and open source, so anyone can read every line on <a href="https://github.com/shilp-tech/thock" target="_blank" rel="noopener">GitHub</a>. It has no networking code at all. It isn't notarized by Apple, which costs a yearly fee, so the Homebrew install clears macOS's download flag to let it open normally.</p>
+      </details>
+    </section>
+
+    <div class="end">
+      <h2 class="h2">Enjoy the thock.</h2>
+      <p class="sub">Found a bug or have an idea? <a href="https://github.com/shilp-tech/thock/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Thock is free and open source under the MIT license. Homebrew is a separate project, available at <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a>.</p>
+</footer>
+
+<script src="sound.js"></script>
+<script>
+  // Copy buttons
+  document.querySelectorAll('.cmd .copy').forEach(b => b.addEventListener('click', async () => {
+    const text = b.parentElement.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select it'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  }));
+
+  // Same sounds as the home page: keys thock, clicks click.
+  const rows = ['`1234567890-=', 'qwertyuiop[]\\', "asdfghjkl;'", 'zxcvbnm,./'];
+  const panFor = k => { for (const r of rows) { const i = r.indexOf((k || '').toLowerCase()); if (i >= 0) return ((i + .5) / r.length * 2 - 1) * .7; } return 0; };
+  const held = new Set();
+  addEventListener('keydown', e => {
+    if (e.repeat || held.has(e.code)) return;
+    held.add(e.code);
+    Thock.play(Thock.kindFor(e.code), true, panFor(e.key));
+  });
+  addEventListener('keyup', e => { if (held.delete(e.code)) Thock.play(Thock.kindFor(e.code), false, panFor(e.key)); });
+  addEventListener('blur', () => held.clear());
+  let down = false;
+  document.addEventListener('pointerdown', e => { if (e.button > 2) return; down = true; Thock.play('mouse', true, (e.clientX / innerWidth * 2 - 1) * .6); });
+  document.addEventListener('pointerup', e => { if (!down) return; down = false; Thock.play('mouse', false, (e.clientX / innerWidth * 2 - 1) * .6); });
+</script>
+</body>
+</html>
