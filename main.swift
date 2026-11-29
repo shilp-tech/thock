@@ -144,7 +144,7 @@ func renderKey(_ p: Profile, kind: KeyKind, press: Bool, tone: Double, seed: UIn
         smooth += lpK * (s - smooth)
         out[i] = smooth
     }
-    return finish(&out, target: target * jit(0.1))
+    return finish(&out, target: min(0.98, target * jit(0.1)))
 }
 
 enum Ambient: Int, CaseIterable {

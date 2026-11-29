@@ -81,7 +81,7 @@
     const fade = Math.floor(SR * 0.01);
     for (let i = 0; i < fade; i++) out[n - 1 - i] *= i / fade;
     for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(out[i]));
-    const g = peak > 0 ? target * jit(0.1) / peak : 0;
+    const g = peak > 0 ? Math.min(0.98, target * jit(0.1)) / peak : 0;
     for (let i = 0; i < n; i++) out[i] *= g;
     const buf = ctx.createBuffer(1, n, SR);
     buf.copyToChannel(out, 0);

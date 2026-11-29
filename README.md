@@ -37,6 +37,12 @@ Thock sees that a key moved and which key position it was, plays a sound, and fo
 
 Thock is not signed with a paid Apple Developer ID. The Homebrew cask clears macOS's download quarantine flag after install so the app opens normally. If you'd rather check first, the entire app is one file: [`main.swift`](main.swift).
 
+If you download the zip from Releases instead of using Homebrew, macOS will say Thock "cannot be opened". Move Thock.app to Applications, try to open it once, then go to System Settings → Privacy & Security and click **Open Anyway** next to Thock. Or clear the flag yourself:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Thock.app
+```
+
 ## Build from source
 
 Needs the Xcode Command Line Tools (`xcode-select --install`).
