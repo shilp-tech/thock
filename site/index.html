@@ -22,12 +22,12 @@
                    background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent 72%); pointer-events: none; }
 
   /* Lid, tilted back so it narrows toward the top */
-  .lidbox { position: relative; height: 640px; perspective: 3000px; perspective-origin: 50% 100%; }
-  .lid { position: absolute; left: 40px; bottom: 0; width: 1120px; height: 640px; padding: 10px;
-         transform-origin: 50% 100%; transform: rotateX(38deg);
+  .lidbox { position: relative; height: 640px; perspective: 4200px; perspective-origin: 50% 100%; }
+  .lid { position: absolute; left: 40px; bottom: 0; width: 1120px; height: 640px; padding: 10px 10px 6px;
+         transform-origin: 50% 100%; transform: rotateX(-40deg);
          border-radius: 36px 36px 6px 6px; background: linear-gradient(180deg, #e1e2e6, #c8cacf);
          box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55), 0 0 0 1px #9c9ea3; }
-  .bezel { position: relative; height: 100%; padding: 16px 16px 14px; border-radius: 27px 27px 2px 2px; background: #060607; }
+  .bezel { position: relative; height: 100%; padding: 16px 16px 30px; border-radius: 27px 27px 4px 4px; background: #060607; }
   .screen { position: relative; height: 100%; border-radius: 10px 10px 2px 2px; overflow: hidden; color: #fff;
             background:
               radial-gradient(70% 90% at 10% 110%, rgba(36,138,160,.85), transparent 60%),
@@ -80,11 +80,11 @@
   .ms input::-webkit-slider-thumb { -webkit-appearance: none; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.5); cursor: pointer; }
   .ms input::-moz-range-thumb { width: 17px; height: 17px; border: 0; border-radius: 50%; background: #fff; cursor: pointer; }
 
-  .hinge { position: relative; z-index: 1; width: 1080px; height: 9px; margin: 0 auto -9px; border-radius: 0 0 6px 6px;
-           background: linear-gradient(180deg, #0c0c0e, #3a3b3f 60%, #8d8f94); }
+  .hinge { position: relative; z-index: 1; width: 860px; height: 16px; margin: 0 auto -16px; border-radius: 0 0 4px 4px;
+           background: linear-gradient(180deg, #050506, #1b1b1e 70%, #3c3d41); }
 
   /* Base, seen straight from above */
-  .deck { position: relative; width: 1120px; margin: 0 auto; padding: 34px 0 40px; border-radius: 10px 10px 46px 46px;
+  .deck { position: relative; width: 1120px; margin: 0 auto; padding: 40px 0 40px; border-radius: 22px 22px 46px 46px;
           background: linear-gradient(180deg, #cfd1d5 0, #e4e5e9 3%, #e7e8ec 55%, #dddee2 100%);
           box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 0 0 1px #a7a9ae, 0 12px 0 -1px #a3a5aa, 0 40px 90px rgba(0,0,0,.7); }
   .deck::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 190px; height: 9px; transform: translateX(-50%);
